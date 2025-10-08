@@ -1,0 +1,20 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a8b1fc;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d6c0fe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f3c9f9;stop-opacity:1" />
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="0" y="0" width="64" height="64" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+  
+  <!-- Background with rounded corners -->
+  <rect width="64" height="64" rx="14" ry="14" fill="url(#bg)"/>
+  
+  <!-- Logo image placeholder - you can replace with actual logo -->
+  <g clip-path="url(#clip)">
+    <image href="/assets/logo/logo.jpg" x="10" y="10" width="44" height="44" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+</svg>
