@@ -74,24 +74,55 @@ Centralized asset management system with CDN support.
 **Location:** `src/components/layout/Header.tsx`
 
 #### Description
-iOS-style glass morphism header with dynamic color changes based on scroll position. Features island/floating bar design with backdrop blur effect.
+🎯 **ENHANCED WITH FRAMER MOTION ANIMATIONS**
+iOS-style glass morphism header with dynamic color changes and professional animations. Features island/floating bar design with backdrop blur effect and smooth interactions.
 
 #### Features
 - ✅ Custom logo with white rounded square background
 - ✅ Navigation menu with 4 items (Chủ Đề, Thể loại, Lịch Đăng, Đọc Chung)
 - ✅ Glass morphism search bar with pastel gradient
-- ✅ "Nạp xu" button with gradient effect
+- ✅ "Nạp xu" button with gradient effect + loading states
 - ✅ User avatar with pastel gradient circle
 - ✅ Dynamic text color (white in hero, gray/gradient after scroll)
 - ✅ Island floating bar with rounded-full shape
 - ✅ Responsive design (Desktop & Mobile)
+
+#### 🎨 NEW ANIMATION FEATURES
+- ✨ **Framer Motion Integration**: Professional spring physics animations
+- ✨ **Logo Animation**: Hover scale + rotation + tap feedback
+- ✨ **Navigation Hover**: Lift-up + underline expansion + background glow
+- ✨ **Search Bar**: Focus scale + shadow + smooth transitions
+- ✨ **Mobile Menu**: Slide-in from right + stagger item animations
+- ✨ **Hamburger Button**: Morphing lines animation (lines → X)
+- ✨ **Button Effects**: Scale + shadow + loading spinner animations
+- ✨ **Stagger Entrance**: Elements animate in sequence on load
+- ✨ **Performance Optimized**: GPU acceleration + scroll throttling
+- ✨ **Accessibility**: Respects `prefers-reduced-motion`
 
 #### State Management
 ```typescript
 const [searchQuery, setSearchQuery] = useState('');
 const [isSearchFocused, setIsSearchFocused] = useState(false);
 const [isInHeroSection, setIsInHeroSection] = useState(true);
+const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const [isLoading, setIsLoading] = useState(false);
+
+// Motion values for scroll-based animations
+const scrollY = useMotionValue(0);
+const headerOpacity = useTransform(scrollY, [0, 100], [0.9, 1]);
+const headerScale = useTransform(scrollY, [0, 100], [0.98, 1]);
 ```
+
+#### Animation Configuration
+**Dependencies:**
+- `framer-motion` - Animation library
+- `@/lib/animations` - Custom animation configs
+- `@/hooks/usePerformance` - Performance optimization hooks
+
+**Key Animation Files:**
+- `src/lib/animations.ts` - Animation variants & spring configs
+- `src/hooks/usePerformance.ts` - Performance optimization hooks
+- `docs/HEADER_ANIMATIONS.md` - Complete animation guide
 
 #### Dynamic Behavior
 - **Scroll Detection:** Changes colors at 600px scroll position

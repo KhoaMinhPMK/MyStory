@@ -1,4 +1,4 @@
-# Design Specifications
+f# Design Specifications
 
 ## Color Palette
 
